@@ -1,0 +1,2 @@
+# Local-AI-Workbench
+独立开发一体化AI工作台全栈项目，基于FastAPI搭建底层AI服务，使用LangChain+Chroma实现RAG文档检索增强问答；前端采用Vue3开发网页端，通过SSE实现大模型流式输出，搭配Redis完成会话缓存与接口限流；基于PySide6开发跨平台桌面GUI，利用QThread多线程解决UI阻塞问题，支持网页/桌面双端数据互通；项目通过Docker容器化部署，桌面端可打包为独立exe离线运行，完整落地LLM工程化、向量检索、前后端分离、桌面客户端开发等核心能力。
