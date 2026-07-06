@@ -1,8 +1,38 @@
-# Local AI Workbench - 本地 AI 工作台
+# Local AI Workbench
 
-一套一体化的本地 AI 工作台，支持网页对话、PDF 知识库问答。
+一套一体化本地 AI 工作台全栈项目，包含 Web 网页端、FastAPI 后端服务和 PySide6 桌面 GUI 客户端。项目默认围绕本地 Qwen 大模型、LangChain、Chroma、MySQL、Redis 和 PDF 知识库问答场景进行设计。
 
----
+## 项目介绍
+
+- Web 端：使用 Vue 3 + TypeScript + Element Plus + Pinia 构建，支持 JWT 登录、SSE 流式对话、多会话管理与 PDF 知识库页面
+- 后端：使用 FastAPI 分层实现认证、RAG 检索问答、限流、会话缓存、知识库管理和全局异常处理
+- 桌面端：使用 PySide6 构建分栏 GUI，使用 QThread 避免模型推理与文件解析阻塞界面，支持离线模式和 SQLite 本地缓存
+- 部署：附带 `Dockerfile`、`docker-compose.yml`、`requirements.txt`、`.gitignore`、启动脚本和 PyInstaller 打包命令
+
+## 技术栈
+
+- 前端：Vue 3、TypeScript、Vite、Element Plus、Pinia、Axios
+- 后端：FastAPI、SQLAlchemy、LangChain、Chroma、Redis、MySQL、JWT、PyPDF
+- 模型：Qwen 开源大模型、BGE 中文向量模型
+- 桌面端：PySide6、QThread、SQLite、本地缓存
+- 部署：Docker Compose、PyInstaller
+
+## 功能清单
+
+- JWT 登录鉴权
+- SSE 流式对话
+- 多会话管理
+- PDF 上传与知识库索引
+- LangChain + Chroma RAG 检索问答
+- Redis 令牌桶限流与会话缓存预留
+- MySQL 用户与知识库记录存储
+- 全局异常捕获与跨域处理
+- PySide6 桌面端三分区界面
+- QThread 多线程处理聊天与 PDF 解析
+- SQLite 本地消息与文档缓存
+- 离线模式下本地文档问答回退
+- 
+## 本地启动步骤
 
 ## 📋 第一步：检查你的电脑有没有这些软件
 
@@ -232,7 +262,3 @@ local-ai-workbench/
 - ✅ 跨域支持
 
 ---
-
-##  许可证
-
-MIT License
