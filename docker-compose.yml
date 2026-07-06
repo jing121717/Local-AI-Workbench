@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: local-ai-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: local_ai_workbench
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7.4
+    container_name: local-ai-redis
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: local-ai-backend
+    working_dir: /app
+    command: >
+      sh -c "python backend/init_db.py &&
+             uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload"
+    environment:
+      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/local_ai_workbench
+      REDIS_URL: redis://redis:6379/0
+      ALLOW_ORIGINS: http://localhost:5173
+      JWT_SECRET_KEY: change-me
+      QWEN_MODEL_NAME: Qwen/Qwen2.5-1.5B-Instruct
+      EMBEDDING_MODEL_NAME: BAAI/bge-small-zh-v1.5
+      MODEL_DEVICE: cpu
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend
+      - ./uploads:/app/uploads
+      - ./chroma:/app/chroma
+    depends_on:
+      - mysql
+      - redis
+
+  frontend:
+    image: node:20
+    container_name: local-ai-frontend
+    working_dir: /app/frontend
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./:/app
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
